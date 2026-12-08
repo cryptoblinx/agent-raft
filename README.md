@@ -24,6 +24,7 @@ A **raft** of small, long-lived tools (often Rust MCP servers) that many agents 
 | Gather | Search docs; return **capped** chunks | [rag-mcp](https://github.com/cryptoblinx/rag-mcp-rs) |
 | Move / read CRM | Inspect CRM records; **GET only** | [twenty-mcp-rs](https://github.com/cryptoblinx/twenty-mcp-rs) |
 | Recognize | Pull emails, UUIDs, dates, amounts from text; **no LLM** | [recognize-mcp-rs](https://github.com/cryptoblinx/recognize-mcp-rs) |
+| Redact | Mask emails, phones, amounts, UUIDs in prose; **no LLM** | [redact-mcp-rs](https://github.com/cryptoblinx/redact-mcp-rs) |
 
 Design rules for every plank:
 
@@ -45,13 +46,17 @@ Confidentiality is not a slogan. It is the shape of the raft:
 
 Open source describes the **pattern**. Customer-specific allowlists, keys, and internal wiring stay private.
 
-See [CONFIDENTIALITY.md](CONFIDENTIALITY.md) and [SECURITY.md](SECURITY.md) (ceiling + audit contract).
+See [CONFIDENTIALITY.md](CONFIDENTIALITY.md), [SECURITY.md](SECURITY.md) (omit vs redact + ceiling), and [HOST.md](HOST.md) (host pipeline).
 
 ## What this repo is
 
 - The **umbrella** for Agent Raft: thesis, links, and shared conventions.
 - Not a Linux distro and not a token.
 - Not your full agent product — you (or we) still **build agents for people** on top of the raft.
+
+## Demo wiring
+
+High-sensitivity Cursor snippet (placeholders only): [examples/mcp-high-sensitivity.json](examples/mcp-high-sensitivity.json) — sets `RAFT_SENSITIVITY_CEILING=public` on recognize, redact, and twenty.
 
 ## Status
 

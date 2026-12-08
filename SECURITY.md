@@ -30,6 +30,17 @@ If a tool would return data **above** the ceiling, it must:
 
 and leave a short `note` when something was withheld.
 
+## Omit vs redact
+
+| Shape | Action | When |
+| --- | --- | --- |
+| Structured (CRM records, extract lists) | **Omit** fields / categories above the ceiling | Built into the plank (recognize, twenty, …) |
+| Free text (tickets, notes, RAG snippets) | **Redact** in place → placeholders like `[EMAIL]` | [redact-mcp-rs](https://github.com/cryptoblinx/redact-mcp-rs) before the string enters the prompt |
+
+Do **not** send raw secrets to a second cloud LLM to “clean” them — that re-exposes the data. Redaction is local and deterministic.
+
+Host wiring and pipeline: [HOST.md](HOST.md).
+
 ## Required tool properties
 
 LLM-facing tools:
@@ -50,10 +61,14 @@ On each call, log at most:
 
 Do **not** log raw args or response bodies in production.
 
-## Reference implementation
+## Reference implementations
 
-[recognize-mcp-rs](https://github.com/cryptoblinx/recognize-mcp-rs) honors `RAFT_SENSITIVITY_CEILING`:
+[recognize-mcp-rs](https://github.com/cryptoblinx/recognize-mcp-rs) — **omit** on extract:
 
 - `public` — dates and UUIDs only (emails and amounts withheld)  
 - `internal` — all categories (default)  
 - `restricted` — same as internal for this tool’s fields; still no network; host should not feed restricted *source text* into the agent
+
+[redact-mcp-rs](https://github.com/cryptoblinx/redact-mcp-rs) — **redact** free text under the same ceiling (emails, phones, amounts, UUIDs → placeholders).
+
+[twenty-mcp-rs](https://github.com/cryptoblinx/twenty-mcp-rs) — **omit** email-like CRM fields when the ceiling is `public`.

@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "recognize": {
+      "command": "recognize-mcp-rs",
+      "env": {
+        "RAFT_SENSITIVITY_CEILING": "public"
+      }
+    },
+    "redact": {
+      "command": "redact-mcp-rs",
+      "env": {
+        "RAFT_SENSITIVITY_CEILING": "public"
+      }
+    },
+    "twenty": {
+      "command": "twenty-mcp-rs",
+      "env": {
+        "TWENTY_API_URL": "http://127.0.0.1:3000",
+        "TWENTY_API_KEY": "<workspace-api-key>",
+        "RAFT_SENSITIVITY_CEILING": "public"
+      }
+    }
+  }
+}
