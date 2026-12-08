@@ -45,7 +45,7 @@ Confidentiality is not a slogan. It is the shape of the raft:
 
 Open source describes the **pattern**. Customer-specific allowlists, keys, and internal wiring stay private.
 
-See [CONFIDENTIALITY.md](CONFIDENTIALITY.md).
+See [CONFIDENTIALITY.md](CONFIDENTIALITY.md) and [SECURITY.md](SECURITY.md) (ceiling + audit contract).
 
 ## What this repo is
 

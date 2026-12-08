@@ -10,7 +10,9 @@ Agent Raft treats the model as untrusted for data movement. The host and the too
 2. **Sensitivity levels** (convention for planks)  
    - `public` — fine in prompts  
    - `internal` — capped / summarized  
-   - `restricted` — never returned to the model (deny or redact on the host)
+   - `restricted` — never returned to the model (deny or redact on the host)  
+
+   Host ceiling and field mapping: [SECURITY.md](SECURITY.md).
 
 3. **Defaults**  
    - LLM-facing tools: read-only  
