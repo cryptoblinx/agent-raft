@@ -25,6 +25,7 @@ A **raft** of small, long-lived tools (often Rust MCP servers) that many agents 
 | Move / read CRM | Inspect CRM records; **GET only** | [twenty-mcp-rs](https://github.com/cryptoblinx/twenty-mcp-rs) |
 | Recognize | Pull emails, UUIDs, dates, amounts from text; **no LLM** | [recognize-mcp-rs](https://github.com/cryptoblinx/recognize-mcp-rs) |
 | Redact | Mask emails, phones, amounts, UUIDs in prose; **no LLM** | [redact-mcp-rs](https://github.com/cryptoblinx/redact-mcp-rs) |
+| Video | Local ffmpeg probe/cut/concat/title; **root jail, tiny JSON** | [video-mcp-rs](https://github.com/cryptoblinx/video-mcp-rs) |
 
 Design rules for every plank:
 
